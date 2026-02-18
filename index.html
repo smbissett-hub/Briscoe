@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Days Since Shane Worked with Briscoe</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #111;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+
+    #timer {
+        font-size: 4rem;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+        #timer {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Days since Shane has worked with Briscoe</h1>
+<div id="timer"></div>
+
+<script>
+    const startDate = new Date("2022-11-03T00:00:00");
+
+    function updateTimer() {
+        const now = new Date();
+        let diff = now - startDate;
+
+        const seconds = Math.floor(diff / 1000) % 60;
+        const minutes = Math.floor(diff / (1000 * 60)) % 60;
+        const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+        const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        const years = Math.floor(totalDays / 365.25);
+        const days = Math.floor(totalDays % 365.25);
+
+        document.getElementById("timer").textContent =
+            `${years} years, ${days} days, ` +
+            `${hours} hours, ${minutes} minutes, ${seconds} seconds`;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
